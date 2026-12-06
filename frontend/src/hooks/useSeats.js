@@ -1,58 +1,43 @@
+
 import { useEffect, useState } from "react";
-import { supabase, supabaseConfigured } from "../lib/supabase";
+
+const initialSeats = Array.from({ length: 35 }, (_, index) => {
+  const number = index + 201;
+
+  return {
+    seat_id: `HALE-${number}`,
+    is_occupied: [202, 205, 209, 214, 218, 223, 229].includes(number),
+    has_outlet: number % 2 === 0,
+    outlet_in_use: false,
+    noise_db: 35 + (number % 20),
+    updated_at: new Date().toISOString(),
+  };
+});
 
 export function useSeats() {
-  const [seats, setSeats] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [seats, setSeats] = useState(initialSeats);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!supabaseConfigured) {
-      setError("Add your Supabase settings to the frontend .env file.");
-      setLoading(false);
-      return;
-    }
+    const interval = setInterval(() => {
+      setSeats((currentSeats) => {
+        const updated = [...currentSeats];
+        const randomIndex = Math.floor(Math.random() * updated.length);
 
-    let active = true;
+        updated[randomIndex] = {
+          ...updated[randomIndex],
+          is_occupied: !updated[randomIndex].is_occupied,
+          updated_at: new Date().toISOString(),
+        };
 
-    async function loadSeats() {
-      const { data, error } = await supabase
-        .from("seats")
-        .select("*")
-        .order("seat_id");
+        return updated;
+      });
+    }, 8000);
 
-      if (!active) return;
-
-      if (error) {
-        setError(error.message);
-      } else {
-        setSeats(data || []);
-        setError("");
-      }
-
-      setLoading(false);
-    }
-
-    loadSeats();
-
-    const channel = supabase
-      .channel("spotfinder-seat-updates")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "seats"
-        },
-        () => loadSeats()
-      )
-      .subscribe();
-
-    return () => {
-      active = false;
-      supabase.removeChannel(channel);
-    };
+    return () => clearInterval(interval);
   }, []);
 
   return { seats, loading, error };
 }
+
