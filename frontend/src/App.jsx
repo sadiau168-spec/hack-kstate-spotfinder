@@ -13,6 +13,7 @@ import StatsCards from "./components/StatsCards";
 import Filters from "./components/Filters";
 import SeatCard from "./components/SeatCard";
 import Recommendations from "./components/Recommendations";
+import FloorMap from "./components/FloorMap";
 
 export default function App() {
   const { seats, loading, error } = useSeats();
@@ -111,7 +112,11 @@ export default function App() {
           filter={filter}
           setFilter={setFilter}
         />
-
+<FloorMap
+  seats={filteredSeats}
+  selectedId={selectedId}
+  onSelect={(seat) => setSelectedId(seat.seat_id)}
+/>
         {loading && (
           <p className="message">Loading library seats...</p>
         )}
