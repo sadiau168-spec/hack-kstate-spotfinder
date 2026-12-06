@@ -1,0 +1,18 @@
+<CodeBlock language="gitignore" editable>
+node_modules/
+.env
+.env.*
+!.env.example
+
+.DS_Store
+dist/
+build/
+
+*.bin
+*.elf
+*.hex
+
+__pycache__/
+*.pyc
+.venv/
+</CodeBlock>
