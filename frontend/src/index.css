@@ -333,3 +333,77 @@ footer {
   .stat-card { padding: 12px; gap: 9px; }
   footer { flex-direction: column; }
 }
+.seat-card {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.seat-card:hover {
+  transform: translateY(-3px);
+  border-color: #80aaff;
+}
+
+.selected-seat {
+  outline: 2px solid #80aaff;
+  outline-offset: 2px;
+}
+
+.recommendations {
+  margin-top: 25px;
+  padding: 22px;
+  background: #17263d;
+  border: 1px solid #30415c;
+  border-radius: 16px;
+}
+
+.recommendation-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #c2a4ff;
+}
+
+.recommendation-heading h2 {
+  color: #eaf0fb;
+  margin: 0;
+  font-size: 19px;
+}
+
+.recommendation-heading p {
+  color: #9eafc9;
+  font-size: 12px;
+}
+
+.recommendation-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.recommendation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px;
+  background: #101c30;
+  border-radius: 10px;
+  color: #b9c9df;
+  font-size: 12px;
+}
+
+.recommendation-item strong {
+  color: white;
+  font-size: 14px;
+}
+
+.recommendation-item span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
