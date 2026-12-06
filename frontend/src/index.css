@@ -465,3 +465,156 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+.floor-map-section {
+  margin: 25px 0;
+}
+
+.floor-map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.floor-map-heading h2 {
+  margin: 8px 0;
+  font-size: 21px;
+}
+
+.floor-map-heading p:not(.eyebrow) {
+  color: #9eafc9;
+  font-size: 13px;
+}
+
+.floor-label {
+  color: #80aaff;
+  background: #203657;
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.floor-map {
+  padding: 24px;
+  border: 1px solid #30415c;
+  border-radius: 17px;
+  background:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+    #0d1727;
+  background-size: 25px 25px;
+}
+
+.floor-entrance {
+  width: 180px;
+  margin: 0 auto 24px;
+  padding: 11px;
+  text-align: center;
+  border: 1px dashed #80aaff;
+  border-radius: 9px;
+  color: #80aaff;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.floor-zone {
+  padding: 20px 10px;
+  border: 1px solid #30415c;
+  border-radius: 14px;
+  background: #17263d99;
+}
+
+.zone-label {
+  display: block;
+  text-align: center;
+  color: #8fa4c5;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.floor-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.floor-row:last-child {
+  margin-bottom: 0;
+}
+
+.floor-seat {
+  width: 65px;
+  min-height: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #eaf0fb;
+  border: 1px solid transparent;
+  transition: 0.2s;
+}
+
+.floor-seat span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.floor-seat:hover {
+  transform: translateY(-3px);
+  border-color: white;
+}
+
+.floor-available {
+  background: #174b3b;
+  border-color: #287b5d;
+}
+
+.floor-occupied {
+  background: #59372d;
+  border-color: #9c6048;
+}
+
+.floor-selected {
+  outline: 2px solid #80aaff;
+  outline-offset: 3px;
+}
+
+.floor-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 22px;
+  color: #a9b8ce;
+  font-size: 12px;
+}
+
+.floor-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 550px) {
+  .floor-map {
+    padding: 12px;
+  }
+
+  .floor-row {
+    gap: 7px;
+  }
+
+  .floor-seat {
+    width: 48px;
+    min-height: 55px;
+  }
+}
