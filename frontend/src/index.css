@@ -407,3 +407,61 @@ footer {
   align-items: center;
   gap: 5px;
 }
+.seat-details-panel {
+  margin-top: 24px;
+  padding: 22px;
+  background: #17263d;
+  border: 1px solid #49658d;
+  border-radius: 16px;
+}
+
+.detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detail-heading h2 {
+  margin: 8px 0;
+}
+
+.close-detail {
+  background: #263957;
+  color: white;
+  border: 0;
+  padding: 9px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.detail-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #101c30;
+  color: #80aaff;
+}
+
+.detail-grid strong {
+  color: #eaf0fb;
+}
+
+.detail-grid span {
+  color: #9eafc9;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .detail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
