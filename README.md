@@ -70,3 +70,16 @@ Interactive Library Floor Map
 cd frontend
 npm install
 npm run dev
+```bash
+cd backend
+npm install
+node simulate_seats.js
+Team Structure
+- Hardware: ESP32 and sensors
+- Backend: Database and simulator
+- Frontend: Dashboard and user interface
+- Documentation: Architecture and demo documentation
+Project Status
+Development in progress.
+License
+MIT
