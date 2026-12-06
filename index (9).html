@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>NEON ACADEMY — Learn. Play. Level Up.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#151f34;--line:#263550;--text:#edf3ff;--muted:#91a1bd;--cyan:#5de4ff;--violet:#a88bff;--lime:#c6ff6b;--pink:#ff78b7;--gold:#ffd36b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#172746 0,transparent 35%),radial-gradient(ellipse at 90% 15%,#21183d 0,transparent 30%),var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.app{max-width:1440px;margin:auto;padding:22px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101d;font-size:22px;box-shadow:0 0 28px #5de45533}.brand small{display:block;color:var(--muted);font:10px 'DM Mono';letter-spacing:.16em;margin-top:3px}.top-actions{display:flex;align-items:center;gap:10px}.pill{background:#121d30;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font:12px 'DM Mono';color:var(--muted)}.xp-pill{color:var(--lime)}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;font-weight:700;color:#101425}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}.sidebar{background:#0d1423cc;border:1px solid var(--line);border-radius:var(--radius);padding:14px;height:max-content;position:sticky;top:16px}.side-label{font:10px 'DM Mono';letter-spacing:.18em;color:#657794;padding:12px 10px 8px}.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:12px;text-align:left;display:flex;align-items:center;gap:12px;margin:3px 0;transition:.2s}.nav-btn:hover,.nav-btn.active{background:#1b2942;color:var(--text)}.nav-btn.active{box-shadow:inset 3px 0 var(--cyan)}.nav-icon{width:22px;text-align:center;font-size:17px}.streak{margin-top:20px;padding:15px;background:linear-gradient(135deg,#182b3c,#242044);border:1px solid #334460;border-radius:15px}.streak strong{display:block;font-size:20px}.streak small{color:var(--muted)}
+main{min-width:0}.hero{padding:27px 30px;border:1px solid #344365;border-radius:22px;background:linear-gradient(110deg,#142b40ee,#211c3bee);position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"✦";position:absolute;right:7%;top:-32px;font-size:180px;color:#ffffff0b;transform:rotate(15deg)}.eyebrow{font:11px 'DM Mono';letter-spacing:.17em;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.04;margin:12px 0 10px;max-width:650px}.hero p{color:#b4c3db;max-width:570px;margin:0 0 20px;line-height:1.6}.primary{border:0;background:linear-gradient(100deg,var(--cyan),#9c9bff);color:#09101d;font-weight:700;padding:12px 18px;border-radius:11px;box-shadow:0 8px 24px #5de4ff22}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary{background:#17243a;border:1px solid #344766;color:var(--text);padding:10px 14px;border-radius:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{padding:16px;background:#111a2b;border:1px solid var(--line);border-radius:15px}.stat span{color:var(--muted);font:10px 'DM Mono';letter-spacing:.12em}.stat strong{display:block;font-size:25px;margin-top:7px}.stat em{font-style:normal;color:var(--lime);font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 13px}.section-head h2{margin:0;font-size:20px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.game-card{background:linear-gradient(145deg,#141f33,#101827);border:1px solid var(--line);border-radius:17px;padding:17px;transition:.2s;cursor:pointer;min-height:160px}.game-card:hover{transform:translateY(-3px);border-color:#5b789f;box-shadow:0 14px 35px #0004}.game-top{display:flex;justify-content:space-between;align-items:center}.game-emoji{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#20364a}.tag{font:10px 'DM Mono';padding:5px 8px;border-radius:99px;background:#1d2c40;color:var(--cyan)}.game-card h3{margin:13px 0 5px}.game-card p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}.game-foot{display:flex;justify-content:space-between;margin-top:13px;color:#8798b4;font:10px 'DM Mono'}
+.panel{background:#111a2b;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font:11px 'DM Mono';margin-bottom:9px}.progress{height:8px;background:#26344b;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;transition:width .4s}
+.view{display:none}.view.active{display:block}.game-view{background:#101a2b;border:1px solid var(--line);border-radius:20px;padding:22px}.back{background:none;border:0;color:var(--cyan);padding:0;margin-bottom:18px}.game-view h2{margin:0 0 7px;font-size:26px}.sub{color:var(--muted);margin:0 0 20px}.question{font-size:19px;line-height:1.5;margin:18px 0}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{background:#17243a;border:1px solid #34445f;border-radius:12px;padding:14px;text-align:left;transition:.15s}.choice:hover{border-color:var(--cyan);background:#1b2d46}.choice.correct{border-color:var(--lime);background:#243a35}.choice.wrong{border-color:var(--pink);background:#3a2436}.feedback{min-height:26px;color:var(--lime);margin:15px 0;font-weight:600}.feedback.bad{color:var(--pink)}.game-actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px}.word-slots,.letter-bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.slot,.letter{min-width:42px;height:44px;border-radius:10px;border:1px dashed #536887;background:#0d1524;display:grid;place-items:center;font-weight:700}.letter{border:1px solid #3b506f;background:#1a2a42}.letter:disabled{opacity:.3}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:420px}.memory-tile{aspect-ratio:1;border:1px solid #3c5070;background:#1b2a43;border-radius:12px;font-size:25px}.memory-tile.revealed{background:#243a4b;border-color:var(--cyan)}.memory-tile.matched{background:#20382e;border-color:var(--lime)}.tab-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);background:#111a2b;color:var(--muted);padding:9px 13px;border-radius:10px}.tab.active{color:var(--cyan);border-color:#4b91a4;background:#142b3b}.mission-list{display:grid;gap:10px}.mission{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:#141f32;border:1px solid var(--line);border-radius:13px}.mission small{color:var(--muted)}.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.badge-card{text-align:center;background:#141f32;border:1px solid var(--line);padding:17px 8px;border-radius:13px}.badge-card b{display:block;font-size:27px}.badge-card small{color:var(--muted)}.locked{filter:grayscale(1);opacity:.45}
+.modal{position:fixed;inset:0;background:#050914d9;display:none;place-items:center;padding:18px;z-index:5}.modal.open{display:grid}.modal-card{width:min(500px,100%);background:#121e32;border:1px solid #405574;border-radius:20px;padding:25px;text-align:center;box-shadow:0 20px 80px #0009}.modal-card h2{font-size:28px}.modal-card p{color:var(--muted);line-height:1.6}.toast{position:fixed;bottom:20px;right:20px;background:#1b2b40;border:1px solid #4b6a87;border-radius:12px;padding:12px 16px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+footer{text-align:center;color:#657794;font:10px 'DM Mono';padding:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.side-label,.streak{display:none}.nav-btn{white-space:nowrap;width:auto;margin:0}.nav-btn span:last-child{display:none}.games{grid-template-columns:1fr}.hero{padding:23px}.topbar{align-items:flex-start}.top-actions .pill:first-child{display:none}}
+@media(max-width:500px){.app{padding:13px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.choices{grid-template-columns:1fr}.badge-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">✳</div><div>NEON ACADEMY<small>THE PLAYFUL LEARNING LAB</small></div></div>
+  <div class="top-actions"><div class="pill">⚡ <span id="topXp">0</span> XP</div><div class="pill">◈ LEVEL <span id="topLevel">1</span></div><div class="avatar">N</div></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-label">YOUR SPACE</div>
+  <button class="nav-btn active" data-view="home"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+  <button class="nav-btn" data-view="explore"><span class="nav-icon">▦</span><span>Game Arcade</span></button>
+  <button class="nav-btn" data-view="missions"><span class="nav-icon">◎</span><span>Missions</span></button>
+  <button class="nav-btn" data-view="achievements"><span class="nav-icon">♜</span><span>Achievements</span></button>
+  <button class="nav-btn" data-view="about"><span class="nav-icon">✧</span><span>How it works</span></button>
+  <div class="streak"><strong>🔥 <span id="streak">1</span> day</strong><small>Learning streak. Keep exploring!</small></div>
+</aside>
+<main>
+<section class="view active" id="home">
+  <div class="hero"><div class="eyebrow">✦ YOUR NEXT ADVENTURE STARTS HERE</div><h1>Big brain energy.<br><span style="color:var(--cyan)">Tiny game breaks.</span></h1><p>Crack codes, spot patterns, solve mysteries and collect XP. Every puzzle is a new way to learn — no boring lectures required.</p><button class="primary" onclick="startGame('logic')">▶ PLAY A QUICK PUZZLE</button></div>
+  <div class="stats">
+    <div class="stat"><span>TOTAL EXPERIENCE</span><strong id="xpStat">0 <em>XP</em></strong></div>
+    <div class="stat"><span>YOUR RANK</span><strong id="rankStat">Rookie</strong></div>
+    <div class="stat"><span>PUZZLES SOLVED</span><strong id="solvedStat">0</strong></div>
+  </div>
+  <div class="section-head"><div><h2>Pick your challenge</h2><p>Different skills. Different kinds of fun.</p></div><button class="secondary" onclick="showView('explore')">View all →</button></div>
+  <div class="games">
+    <article class="game-card" onclick="startGame('logic')"><div class="game-top"><div class="game-emoji">🧠</div><span class="tag">LOGIC</span></div><h3>Pattern Breaker</h3><p>Find the missing piece. Train your pattern-spotting superpower.</p><div class="game-foot"><span>3 ROUNDS</span><span>+30 XP</span></div></article>
+    <article class="game-card" onclick="startGame('word')"><div class="game-top"><div class="game-emoji">🔤</div><span class="tag">LANGUAGE</span></div><h3>Word Scramble</h3><p>Untangle mixed-up letters and discover the hidden word.</p><div class="game-foot"><span>3 WORDS</span><span>+30 XP</span></div></article>
+    <article class="game-card" onclick="startGame('memory')"><div class="game-top"><div class="game-emoji">🪄</div><span class="tag">MEMORY</span></div><h3>Memory Matrix</h3><p>Flip the tiles. Match every pair. Can you remember them all?</p><div class="game-foot"><span>6 PAIRS</span><span>+40 XP</span></div></article>
+    <article class="game-card" onclick="startGame('science')"><div class="game-top"><div class="game-emoji">🧪</div><span class="tag">SCIENCE</span></div><h3>Science Sprint</h3><p>Quick-fire questions from the wonderfully weird world of science.</p><div class="game-foot"><span>3 QUESTIONS</span><span>+30 XP</span></div></article>
+  </div>
+  <div class="panel"><div class="progress-row"><span>NEXT LEVEL PROGRESS</span><span id="progressLabel">0 / 100 XP</span></div><div class="progress"><i id="levelProgress"></i></div></div>
+</section>
+<section class="view" id="explore">
+  <div class="section-head"><div><h2>Game arcade</h2><p>Choose a portal and jump into a mini challenge.</p></div></div>
+  <div class="tab-row"><button class="tab active" onclick="filterGames('all',this)">All games</button><button class="tab" onclick="filterGames('brain',this)">Brain</button><button class="tab" onclick="filterGames('words',this)">Words</button><button class="tab" onclick="filterGames('science',this)">Science</button></div>
+  <div class="games" id="arcadeGames">
+    <article class="game-card" data-category="brain" onclick="startGame('logic')"><div class="game-top"><div class="game-emoji">🧠</div><span class="tag">LOGIC</span></div><h3>Pattern Breaker</h3><p>Decode number patterns and pick what comes next.</p><div class="game-foot"><span>3 ROUNDS</span><span>+30 XP</span></div></article>
+    <article class="game-card" data-category="words" onclick="startGame('word')"><div class="game-top"><div class="game-emoji">🔤</div><span class="tag">LANGUAGE</span></div><h3>Word Scramble</h3><p>Rebuild words from a jumble of letters.</p><div class="game-foot"><span>3 WORDS</span><span>+30 XP</span></div></article>
+    <article class="game-card" data-category="brain" onclick="startGame('memory')"><div class="game-top"><div class="game-emoji">🪄</div><span class="tag">MEMORY</span></div><h3>Memory Matrix</h3><p>Match the hidden pairs with as few flips as possible.</p><div class="game-foot"><span>6 PAIRS</span><span>+40 XP</span></div></article>
+    <article class="game-card" data-category="science" onclick="startGame('science')"><div class="game-top"><div class="game-emoji">🧪</div><span class="tag">SCIENCE</span></div><h3>Science Sprint</h3><p>Test your knowledge of space, nature and matter.</p><div class="game-foot"><span>3 QUESTIONS</span><span>+30 XP</span></div></article>
+    <article class="game-card" data-category="brain" onclick="startGame('riddle')"><div class="game-top"><div class="game-emoji">🕵️</div><span class="tag">RIDDLES</span></div><h3>Riddle Room</h3><p>Think sideways to solve three curious clues.</p><div class="game-foot"><span>3 CLUES</span><span>+30 XP</span></div></article>
+    <article class="game-card" data-category="words" onclick="startGame('vocab')"><div class="game-top"><div class="game-emoji">📚</div><span class="tag">VOCAB</span></div><h3>Meaning Match</h3><p>Match words to their meanings in a quick quiz.</p><div class="game-foot"><span>3 MATCHES</span><span>+30 XP</span></div></article>
+  </div>
+</section>
+<section class="view" id="missions">
+  <div class="section-head"><div><h2>Daily missions</h2><p>Small quests add up to big progress.</p></div><span class="tag">RESET EACH DAY*</span></div>
+  <div class="mission-list">
+    <div class="mission"><div>🎯 <b>Warm-up round</b><br><small>Complete any one mini-game</small></div><span id="mission1">0 / 1</span></div>
+    <div class="mission"><div>🧩 <b>Curious mind</b><br><small>Solve 3 puzzles</small></div><span id="mission2">0 / 3</span></div>
+    <div class="mission"><div>🌌 <b>Try something new</b><br><small>Play 2 different game types</small></div><span id="mission3">0 / 2</span></div>
+  </div>
+  <p style="color:var(--muted);font-size:11px">*Demo version: mission progress is stored in this browser and does not automatically reset yet.</p>
+</section>
+<section class="view" id="achievements">
+  <div class="section-head"><div><h2>Achievement vault</h2><p>Every solved puzzle earns you a little bragging right.</p></div></div>
+  <div class="badge-grid" id="badgeGrid"></div>
+</section>
+<section class="view" id="about">
+  <div class="section-head"><div><h2>Welcome to the lab</h2><p>A tiny arcade for curious minds.</p></div></div>
+  <div class="panel"><h3>How to play</h3><p style="color:var(--muted);line-height:1.7">Choose a mini-game from the arcade. Answer questions, solve clues or match pairs to earn XP. Every 100 XP unlocks a new level. Try different game types to discover your favorite way to learn.</p><h3>Learning tracks</h3><p style="color:var(--muted);line-height:1.7">🧠 Logic & problem solving · 🔤 Language & vocabulary · 🧪 Science & discovery · 🪄 Memory & focus</p><h3>About this demo</h3><p style="color:var(--muted);line-height:1.7">NEON ACADEMY is a front-end prototype. Progress is saved locally in your browser. It does not ask for personal information and does not need an account or API key. Refresh the page and your XP will still be here on this device.</p></div>
+</section>
+<section class="view" id="play">
+  <div class="game-view">
+    <button class="back" onclick="showView('explore')">← BACK TO ARCADE</button>
+    <div class="eyebrow" id="gameTag">MINI GAME</div><h2 id="gameTitle">Challenge</h2><p class="sub" id="gameSub">Ready?</p>
+    <div class="progress-row"><span id="roundLabel">ROUND 1 / 3</span><span id="roundScore">0 correct</span></div><div class="progress"><i id="gameProgress"></i></div>
+    <div id="gameContent"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="game-actions"><span class="pill" id="gameHint">✨ Think it through</span><button class="primary" id="nextBtn" onclick="nextRound()" style="display:none">NEXT →</button></div>
+  </div>
+</section>
+</main></div>
+<footer>NEON ACADEMY · LEARN SOMETHING. UNLOCK SOMETHING. REPEAT.</footer>
+</div>
+<div class="modal" id="ending"><div class="modal-card"><div style="font-size:48px">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2 id="endingTitle">You did it!</h2><p id="endingText"></p><button class="primary" onclick="closeEnding()">BACK TO THE LAB</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('neonAcademy')||'{}');
+data.xp=data.xp||0;data.solved=data.solved||0;data.played=data.played||[];data.games=data.games||0;data.streak=data.streak||1;data.badges=data.badges||[];
+let game=null,round=0,correct=0,answered=false,wordPick=[],memoryState={};
+const sets={
+ logic:{title:'Pattern Breaker',tag:'LOGIC LAB',sub:'Spot the rule. Choose what comes next.',rounds:[
+  {q:'2, 4, 8, 16, ?',a:['18','24','32','36'],c:2,why:'Each number doubles: 16 × 2 = 32.'},
+  {q:'3, 6, 11, 18, 27, ?',a:['34','36','38','40'],c:2,why:'The gaps are +3, +5, +7, +9, then +11. So 27 + 11 = 38.'},
+  {q:'Which one does not belong?',a:['Triangle','Square','Circle','Cube'],c:3,why:'A cube is 3D. The others are flat 2D shapes.'}]},
+ science:{title:'Science Sprint',tag:'DISCOVERY ZONE',sub:'Three quick questions from the world around us.',rounds:[
+  {q:'Which planet is famous for its rings?',a:['Mars','Saturn','Venus','Mercury'],c:1,why:'Saturn’s rings are made mostly of ice and rocky particles.'},
+  {q:'What do plants absorb from the air during photosynthesis?',a:['Oxygen','Helium','Carbon dioxide','Hydrogen'],c:2,why:'Plants use carbon dioxide, water and light to make sugars.'},
+  {q:'What is the center of an atom called?',a:['The nucleus','The orbit','The cell','The core shell'],c:0,why:'The nucleus contains protons and usually neutrons.'}]},
+ riddle:{title:'Riddle Room',tag:'MYSTERY FILES',sub:'Read carefully. The answer may be simpler than you think.',rounds:[
+  {q:'I have keys but no locks. I have space but no room. You can enter, but not go outside. What am I?',a:['A map','A keyboard','A piano','A house'],c:1,why:'A keyboard has keys, a space bar and an Enter key.'},
+  {q:'What gets wetter the more it dries?',a:['A towel','A cloud','A sponge','Rain'],c:0,why:'A towel absorbs water while drying something else.'},
+  {q:'I speak without a mouth and hear without ears. I have no body, but I come alive with sound. What am I?',a:['A radio','An echo','A speaker','A song'],c:1,why:'An echo is sound reflected back to you.'}]},
+ vocab:{title:'Meaning Match',tag:'WORD WORKSHOP',sub:'Choose the closest meaning for each word.',rounds:[
+  {q:'What does “curious” mean?',a:['Eager to learn','Very sleepy','Always angry','Hard to find'],c:0,why:'Curious means wanting to know or learn something.'},
+  {q:'Which word is closest to “rapid”?',a:['Quiet','Fast','Tiny','Careful'],c:1,why:'Rapid means happening or moving quickly.'},
+  {q:'What is an “essential” thing?',a:['A decoration','A mystery','Something necessary','A surprise'],c:2,why:'Essential means extremely important or necessary.'}]}
+};
+const words=[{scr:'RTAES',ans:'STARE',hint:'A look or gaze'},{scr:'NLEPA',ans:'PLANE',hint:'A flying vehicle'},{scr:'HCTAW',ans:'WATCH',hint:'You check the time with one'}];
+function save(){localStorage.setItem('neonAcademy',JSON.stringify(data));updateUI()}
+function level(){return Math.floor(data.xp/100)+1}
+function updateUI(){
+ $('topXp').textContent=data.xp;$('topLevel').textContent=level();$('xpStat').innerHTML=data.xp+' <em>XP</em>';$('solvedStat').textContent=data.solved;$('streak').textContent=data.streak;
+ $('rankStat').textContent=level()>=5?'Puzzle Master':level()>=3?'Code Cracker':level()>=2?'Explorer':'Rookie';
+ let pct=data.xp%100;$('levelProgress').style.width=pct+'%';$('progressLabel').textContent=pct+' / 100 XP';
+ $('mission1').textContent=(data.games?1:0)+' / 1';$('mission2').textContent=Math.min(data.solved,3)+' / 3';$('mission3').textContent=Math.min(data.played.length,2)+' / 2';
+ const badges=[['🌱','First Steps','Solve your first puzzle',data.solved>=1],['🧩','Puzzle Pal','Solve 5 puzzles',data.solved>=5],['⚡','XP Hunter','Earn 100 XP',data.xp>=100],['🧪','Lab Explorer','Try 3 game types',data.played.length>=3],['🏆','Brain Boss','Solve 10 puzzles',data.solved>=10],['🌌','Level Up','Reach level 3',level()>=3]];
+ $('badgeGrid').innerHTML=badges.map(b=>`<div class="badge-card ${b[3]?'':'locked'}"><b>${b[0]}</b><strong>${b[1]}</strong><br><small>${b[2]}</small></div>`).join('');
+}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function filterGames(cat,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#arcadeGames .game-card').forEach(c=>c.style.display=cat==='all'||c.dataset.category===cat?'':'none')}
+function startGame(type){
+ game=type;round=0;correct=0;answered=false;wordPick=[];memoryState={};
+ showView('play');
+ if(type==='memory'){startMemory();return}
+ if(type==='word'){ $('gameTitle').textContent='Word Scramble';$('gameTag').textContent='LANGUAGE LAB';$('gameSub').textContent='Tap the letters in the correct order to rebuild the word.';renderWord();return}
+ const set=sets[type];$('gameTitle').textContent=set.title;$('gameTag').textContent=set.tag;$('gameSub').textContent=set.sub;renderQuestion();
+}
+function renderQuestion(){
+ const q=sets[game].rounds[round];answered=false;$('roundLabel').textContent=`ROUND ${round+1} / 3`;$('roundScore').textContent=correct+' correct';$('gameProgress').style.width=(round/3*100)+'%';$('feedback').textContent='';$('feedback').className='feedback';$('nextBtn').style.display='none';
+ $('gameContent').innerHTML=`<div class="question">${q.q}</div><div class="choices">${q.a.map((a,i)=>`<button class="choice" onclick="answerChoice(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div>`;
+}
+function answerChoice(i){
+ if(answered)return;answered=true;const q=sets[game].rounds[round];let buttons=document.querySelectorAll('.choice');buttons[q.c].classList.add('correct');
+ if(i===q.c){correct++;$('feedback').textContent='✓ Correct! '+q.why;$('feedback').className='feedback'}else{$('feedback').textContent='Not quite. '+q.why;$('feedback').className='feedback bad';buttons[i].classList.add('wrong')}
+ $('roundScore').textContent=correct+' correct';$('nextBtn').style.display='inline-block';$('nextBtn').textContent=round===2?'FINISH →':'NEXT →';
+}
+function renderWord(){
+ const w=words[round];wordPick=[];answered=false;$('roundLabel').textContent=`WORD ${round+1} / 3`;$('roundScore').textContent=correct+' solved';$('gameProgress').style.width=(round/3*100)+'%';$('feedback').textContent='';$('nextBtn').style.display='none';
+ let chars=(w.scr+'XX').split('').sort(()=>Math.random()-.5);
+ $('gameContent').innerHTML=`<div class="question">Unscramble: <strong style="color:var(--cyan);letter-spacing:.2em">${w.scr}</strong></div><p style="color:var(--muted)">Hint: ${w.hint}</p><div class="word-slots" id="slots">${Array.from({length:5},(_,i)=>`<div class="slot" id="slot${i}">·</div>`).join('')}</div><div class="letter-bank">${chars.map((c,i)=>`<button class="letter" id="letter${i}" onclick="pickLetter(${i},'${c}')">${c}</button>`).join('')}</div><button class="secondary" onclick="checkWord()">CHECK WORD</button> <button class="secondary" onclick="renderWord()">RESET</button>`;
+}
+function pickLetter(i,c){if(answered||wordPick.length>=5||$('letter'+i).disabled)return;wordPick.push({i,c});$('letter'+i).disabled=true;$('slot'+(wordPick.length-1)).textContent=c}
+function checkWord(){if(answered)return;if(wordPick.length!==5){$('feedback').textContent='Pick five letters first.';$('feedback').className='feedback bad';return}answered=true;let val=wordPick.map(x=>x.c).join('');if(val===words[round].ans){correct++;$('feedback').textContent='✓ Brilliant! You found '+val+'.';$('feedback').className='feedback'}else{$('feedback').textContent='Good try! The word was '+words[round].ans+'.';$('feedback').className='feedback bad'}$('roundScore').textContent=correct+' solved';$('nextBtn').style.display='inline-block';$('nextBtn').textContent=round===2?'FINISH →':'NEXT →'}
+function nextRound(){
+ if(game==='memory')return;
+ if(round<2){round++;if(game==='word')renderWord();else renderQuestion()}else finishGame();
+}
+function startMemory(){
+ $('gameTitle').textContent='Memory Matrix';$('gameTag').textContent='FOCUS ZONE';$('gameSub').textContent='Find all six matching pairs. Flip two tiles at a time.';memoryState={tiles:['🌙','🌙','🪐','🪐','🧠','🧠','🔭','🔭','🌱','🌱','💎','💎'].sort(()=>Math.random()-.5),open:[],matched:[],moves:0,lock:false};
+ $('roundLabel').textContent='6 PAIRS';$('roundScore').textContent='0 moves';$('gameProgress').style.width='0%';$('feedback').textContent='';$('nextBtn').style.display='none';drawMemory();
+}
+function drawMemory(){$('gameContent').innerHTML=`<div class="memory-grid">${memoryState.tiles.map((t,i)=>`<button class="memory-tile ${memoryState.matched.includes(i)?'matched':''} ${memoryState.open.includes(i)?'revealed':''}" onclick="flipTile(${i})">${memoryState.matched.includes(i)||memoryState.open.includes(i)?t:'?'}</button>`).join('')}</div>`}
+function flipTile(i){let m=memoryState;if(m.lock||m.matched.includes(i)||m.open.includes(i))return;m.open.push(i);drawMemory();if(m.open.length===2){m.moves++;$('roundScore').textContent=m.moves+' moves';m.lock=true;let [a,b]=m.open;if(m.tiles[a]===m.tiles[b]){m.matched.push(a,b);m.open=[];m.lock=false;$('gameProgress').style.width=(m.matched.length/12*100)+'%';drawMemory();if(m.matched.length===12){correct=6;$('feedback').textContent='✨ Perfect match! You found every pair.';$('nextBtn').style.display='inline-block';$('nextBtn').textContent='CLAIM XP →'}}else{setTimeout(()=>{m.open=[];m.lock=false;drawMemory()},750)}}}
+function finishGame(){
+ let reward=game==='memory'?40:correct*10;data.xp+=reward;data.solved+=correct;data.games++;if(!data.played.includes(game))data.played.push(game);save();
+ $('endingTitle').textContent=correct===3?'Flawless run!':'Challenge complete!';
+ $('endingText').textContent=`You solved ${correct} of ${game==='memory'?6:3} ${game==='memory'?'pairs':'rounds'} and earned ${reward} XP. ${level()>1?'You are climbing the ranks!':'Keep going to reach level 2.'}`;
+ $('ending').classList.add('open');
+}
+function closeEnding(){$('ending').classList.remove('open');showView('home')}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+updateUI();
+</script>
+</body></html>
